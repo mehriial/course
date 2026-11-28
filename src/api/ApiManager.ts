@@ -6,7 +6,6 @@ const api = axios.create({
     withCredentials: true,
     headers: {
         "Content-Type": "application/json",
-        Accept: "application/json",
     },
 });
 
@@ -27,11 +26,10 @@ interface ApiError {
 
 async function ApiManager<T = unknown>(
     endpoint: string,
-    method: Method = "GET",
+    method: Method = 'GET',
     body?: unknown,
     config?: AxiosRequestConfig
 ): Promise<T> {
-    console.log('end', endpoint);
     
     try {
         const response = await api.request<T>({

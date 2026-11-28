@@ -16,22 +16,10 @@ import PasswordInput from "@/components/common/password-input";
 import { DateTimePicker24h } from "@/components/common/date-time";
 import FormSelect from "@/components/common/form-select";
 
-import ApiManager from "@/api/ApiManager";
+import axios from "axios";
 import { toast } from "sonner";
+import type { RegisterFormData, Role } from "./apiTypes";
 
-type Role = "student" | "teacher";
-
-interface RegisterFormData {
-    name: string;
-    time: string;
-    parent_name: string;
-    city: string;
-    phone: string;
-    email: string;
-    grade: string;
-    password: string;
-    password_confirmation: string;
-}
 
 const initialFormData: RegisterFormData = {
     name: "",
@@ -112,43 +100,34 @@ const handleRegister = async () => {
 
         const endpoint =
             role === "student"
-                ? "/student/register"
-                : "/teacher/register";
+                ? "student/register"
+                : "teacher/register";
 
-
-        const response = await ApiManager(
-            endpoint,
-            "POST",
-            payload
+        const response = await axios.post(
+            `${import.meta.env.VITE_API_URL}${endpoint}`,
+            payload,
+            {
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+            }
         );
-
-        console.log("API RESPONSE:", response);
-
+        console.log(response);
+        
         toast.success("Qeydiyyat uğurla tamamlandı!");
         navigate("/");
     } catch (error) {
         console.error("REGISTER ERROR:", error);
 
-        const apiError = error as {
-            message?: string;
-            data?: {
-                message?: string;
-                errors?: Record<string, string[]>;
-            };
-        };
+        if (axios.isAxiosError(error)) {
+            const message =
+                error.response?.data?.message ||
+                "Qeydiyyat zamanı xəta baş verdi";
 
-        const validationErrors = apiError.data?.errors;
-
-        if (validationErrors) {
-            Object.values(validationErrors).forEach((messages) => {
-                messages.forEach((message) => toast.error(message));
-            });
+            toast.error(message);
         } else {
-            toast.error(
-                apiError.data?.message ||
-                apiError.message ||
-                "Qeydiyyat zamanı xəta baş verdi"
-            );
+            toast.error("Gözlənilməz xəta baş verdi");
         }
     } finally {
         setLoading(false);
@@ -159,7 +138,6 @@ const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     void handleRegister();
 };
-
 
     return (
         <div className="w-full max-w-4xl mx-auto bg-white p-5 sm:p-6 lg:px-8 rounded-xl">

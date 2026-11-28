@@ -1,4 +1,7 @@
-export interface StudentRegisterPayload {
+
+export type Role = "student" | "teacher";
+
+export interface RegisterFormData {
     name: string;
     time: string;
     parent_name: string;

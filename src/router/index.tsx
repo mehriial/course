@@ -5,6 +5,7 @@ import Login from "@/pages/login";
 import Register from "@/pages/register";
 import MainLayout from "@/components/layout/MainLayout";
 import Home from "@/pages/home";
+import Students from "@/pages/students";
 
 export const router = createBrowserRouter([
     {
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
             {
                 path: "/home",
                 element: <Home />,
+            },
+              {
+                path: "/students",
+                element: <Students />,
             },
         ],
     },
