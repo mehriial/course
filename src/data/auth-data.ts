@@ -1,4 +1,4 @@
-import type { AuthLeftProps, RegisterPageProps } from "@/types/auth";
+import type { AuthLeftProps } from "@/types/auth";
 
 export const loginContent: Record<string, AuthLeftProps> = {
     student: {
