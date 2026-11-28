@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link, useNavigate, useOutletContext } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import PasswordInput from "@/components/common/password-input";
 
 function Login() {
+    const navigate = useNavigate()
     const [role, setRole] = useState<"student" | "teacher">("student");
 
     const { setAuthContent } = useOutletContext<AuthContext>();
@@ -81,7 +82,7 @@ function Login() {
                     </Link>
                 </div>
 
-                <Button type="submit" className="w-full" variant='default' size='lg'>
+                <Button type="button" className="w-full" variant='default' size='lg' onClick={()=>navigate('/home')}>
                     Daxil ol
                 </Button>
             </form>
